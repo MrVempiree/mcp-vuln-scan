@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-vuln-scan"
+version = "0.1.0"
+description = "Live security scanner for MCP servers — prompt injection, tool poisoning, secret leaks and unsafe tools"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Lavish Gangwar", email = "mrvempiree@gmail.com" }]
+keywords = [
+    "mcp", "model-context-protocol", "security", "llm-security",
+    "ai-security", "tool-poisoning", "prompt-injection", "scanner",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = []  # stdlib only — no MCP SDK dependency
+
+[project.urls]
+Homepage = "https://github.com/MrVempiree/mcp-vuln-scan"
+Repository = "https://github.com/MrVempiree/mcp-vuln-scan"
+
+[project.scripts]
+mcp-vuln-scan = "mcp_vuln_scan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
