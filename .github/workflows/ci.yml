@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install .
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Smoke test against the fixture server
+        run: |
+          PYTHONPATH=src python3 -m mcp_vuln_scan --stdio "python3 tests/fixtures/fake_mcp_server.py" --json || test $? -eq 1
